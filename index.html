@@ -128,6 +128,25 @@
     .article:hover { border-color: var(--accent); }
     .article .read { margin-top: auto; padding-top: 14px; color: var(--accent); font-weight: 500; font-size: .92rem; }
 
+    /* ===== GitHub ===== */
+    .gh-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px; }
+    .gh-stats div { border-top: 1px solid var(--border); padding-top: 12px; }
+    .gh-stats strong { display: block; font-family: var(--serif); font-size: 1.8rem; font-weight: 400; }
+    .gh-stats span { color: var(--muted); font-size: .88rem; }
+    .gh-chart {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 18px; margin-bottom: 36px; overflow-x: auto;
+    }
+    .gh-chart img { display: block; width: 100%; min-width: 640px; }
+    .repo .lang { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); margin-top: 12px; }
+    .repo .lang::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+    .activity { list-style: none; margin-top: 12px; }
+    .activity li {
+      display: flex; justify-content: space-between; gap: 16px;
+      padding: 12px 0; border-bottom: 1px solid var(--border); font-size: .95rem;
+    }
+    .activity li span { color: var(--muted); white-space: nowrap; font-size: .85rem; }
+
     /* ===== Contact ===== */
     #contact { text-align: center; background: var(--text); color: #fff; }
     #contact h2 { color: #fff; }
@@ -141,7 +160,8 @@
     @media (max-width: 760px) {
       nav ul { display: none; }
       .grid { grid-template-columns: 1fr; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stats, .gh-stats { grid-template-columns: repeat(2, 1fr); }
+      .activity li { flex-direction: column; gap: 2px; }
       header { padding: 60px 0 50px; }
       section { padding: 60px 0; }
     }
@@ -157,6 +177,7 @@
         <li><a href="#expertises">Expertises</a></li>
         <li><a href="#parcours">Parcours</a></li>
         <li><a href="#articles">Articles</a></li>
+        <li><a href="#github">GitHub</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
@@ -370,6 +391,80 @@
     </div>
   </section>
 
+  <!-- ===== GITHUB ===== -->
+  <section id="github">
+    <div class="container">
+      <p class="eyebrow">GitHub</p>
+      <h2>Mon activité open source</h2>
+      <p class="intro">
+        Supports de cours, workshops et démos : je partage sur GitHub ce que j'enseigne
+        et ce que j'expérimente en mission (AWS, Snowflake, dbt, Streamlit, IA générative).
+      </p>
+
+      <div class="gh-stats">
+        <div><strong>176</strong><span>dépôts publics</span></div>
+        <div><strong>2019</strong><span>sur GitHub depuis</span></div>
+        <div><strong>65</strong><span>followers</span></div>
+        <div><strong>Python</strong><span>langage principal</span></div>
+      </div>
+
+      <!-- Graphique des contributions de l'année (image générée par ghchart.rshah.org) -->
+      <div class="gh-chart">
+        <img src="https://ghchart.rshah.org/356de6/atifrani" alt="Contributions GitHub d'Axel Tifrani sur les 12 derniers mois">
+      </div>
+
+      <h3 style="font-size:1.5rem; margin-bottom:16px;">Projets à la une</h3>
+      <div class="grid">
+        <a class="card article repo" href="https://github.com/atifrani/MyStepUp" target="_blank">
+          <span class="num">Cours · ★ 3</span>
+          <h3>MyStepUp</h3>
+          <p>Mes supports de cours Data &amp; Cloud (DevOps, architecture data, Snowflake, AWS, MLOps), avec un fil rouge : DataCafé.</p>
+          <span class="lang">Python</span>
+        </a>
+        <a class="card article repo" href="https://github.com/atifrani/Modern-Data-Architecture" target="_blank">
+          <span class="num">Architecture · ★ 7</span>
+          <h3>Modern Data Architecture</h3>
+          <p>Data lake, warehouse, lakehouse et Data Mesh : les patterns d'une plateforme data moderne, en notebooks.</p>
+          <span class="lang">Jupyter Notebook</span>
+        </a>
+        <a class="card article repo" href="https://github.com/atifrani/mgt_opl_env_dev" target="_blank">
+          <span class="num">DevOps · ★ 6</span>
+          <h3>Management opérationnel</h3>
+          <p>Cours sur le DevOps et les environnements de développement : enjeux, outils et bonnes pratiques.</p>
+          <span class="lang">Python</span>
+        </a>
+        <a class="card article repo" href="https://github.com/atifrani/Snowflake-workshop-escp" target="_blank">
+          <span class="num">Workshop · ESCP</span>
+          <h3>Snowflake Workshop</h3>
+          <p>Labs pratiques Snowflake sur AWS pour les étudiants de l'ESCP.</p>
+          <span class="lang">Snowflake</span>
+        </a>
+        <a class="card article repo" href="https://github.com/atifrani/duckdb-streamlit-training" target="_blank">
+          <span class="num">Formation</span>
+          <h3>DuckDB &amp; Streamlit</h3>
+          <p>Cours pour construire des applications data rapides avec DuckDB et Streamlit.</p>
+          <span class="lang">Python</span>
+        </a>
+        <a class="card article repo" href="https://github.com/atifrani/fastapi-tutoriel" target="_blank">
+          <span class="num">Tutoriel · ★ 3</span>
+          <h3>FastAPI Tutoriel</h3>
+          <p>Un tutoriel pas à pas pour créer sa première API REST en Python avec FastAPI.</p>
+          <span class="lang">Python</span>
+        </a>
+      </div>
+
+      <h3 style="font-size:1.5rem; margin:44px 0 4px;">Activité récente</h3>
+      <!-- Cette liste est remplie automatiquement par le JavaScript en bas de page -->
+      <ul class="activity" id="gh-activity">
+        <li>Chargement de l'activité GitHub…</li>
+      </ul>
+
+      <p style="margin-top:28px;">
+        <a class="btn ghost" href="https://github.com/atifrani" target="_blank">Voir tout mon GitHub →</a>
+      </p>
+    </div>
+  </section>
+
   <!-- ===== CONTACT ===== -->
   <section id="contact">
     <div class="container">
@@ -387,6 +482,57 @@
   <footer>
     © 2026 Axel Tifrani · <a href="https://www.logbrain.fr/fr" target="_blank">logbrain.fr</a>
   </footer>
+
+  <script>
+    // Charge l'activité publique récente depuis l'API GitHub et l'affiche dans #gh-activity
+    const liste = document.getElementById("gh-activity");
+
+    // Texte affiché pour chaque type d'événement GitHub (les autres types sont ignorés)
+    const libelles = {
+      PushEvent: "Mise à jour de",
+      CreateEvent: "Création de",
+      PullRequestEvent: "Pull request sur",
+      ForkEvent: "Fork de",
+      WatchEvent: "Étoile sur"
+    };
+
+    fetch("https://api.github.com/users/atifrani/events/public?per_page=50")
+      .then(reponse => reponse.json())
+      .then(evenements => {
+        // On garde les types connus, et un seul événement par couple (type, dépôt)
+        const vus = new Set();
+        const recents = evenements.filter(e => {
+          const cle = e.type + e.repo.name;
+          if (!libelles[e.type] || vus.has(cle)) return false;
+          vus.add(cle);
+          return true;
+        }).slice(0, 6);
+        if (recents.length === 0) throw new Error("aucune activité");
+
+        liste.innerHTML = "";
+        recents.forEach(e => {
+          const date = new Date(e.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+          const depot = e.repo.name.replace("atifrani/", "");
+
+          const li = document.createElement("li");
+          const texte = document.createElement("div");
+          const lien = document.createElement("a");
+          lien.href = "https://github.com/" + e.repo.name;
+          lien.target = "_blank";
+          lien.textContent = depot;
+          texte.append(libelles[e.type] + " ", lien);
+          li.append(texte);
+
+          const quand = document.createElement("span");
+          quand.textContent = date;
+          li.append(quand);
+          liste.append(li);
+        });
+      })
+      .catch(() => {
+        liste.innerHTML = '<li>Activité indisponible pour le moment. <a href="https://github.com/atifrani" target="_blank">Voir sur GitHub</a></li>';
+      });
+  </script>
 
 </body>
 </html>
