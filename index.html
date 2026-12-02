@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Axel Tifrani — Data, IA & Cloud</title>
+  <meta name="description" content="Axel Tifrani, CEO de Logbrain et architecte Data, IA & Cloud. 15 ans d'expérience, enseignant à l'ESCP et l'ESME.">
+
+  <!-- Polices : une serif élégante pour les titres (comme logbrain.fr) + une sans-serif lisible pour le texte -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Couleurs reprises de logbrain.fr (modifie-les ici pour changer tout le thème) ===== */
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f5f7fc;
+      --text: #161f43;      /* bleu nuit des titres Logbrain */
+      --muted: #5a6382;
+      --accent: #356de6;    /* bleu des boutons Logbrain */
+      --border: #e4e8f2;
+      --serif: "Newsreader", Georgia, serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.15; }
+    a { color: var(--accent); }
+
+    /* ===== Menu ===== */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .container { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    nav .logo { font-family: var(--serif); font-size: 1.3rem; color: var(--text); text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 24px; }
+    nav ul a { color: var(--muted); text-decoration: none; font-size: 0.92rem; }
+    nav ul a:hover { color: var(--accent); }
+
+    /* ===== Boutons ===== */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border-radius: 6px;
+      background: var(--accent); color: #fff; text-decoration: none; font-weight: 500;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(53, 109, 230, .25); }
+    .btn.ghost { background: transparent; color: var(--text); border-bottom: 1px solid var(--text); border-radius: 0; padding: 12px 4px; }
+    .btn.ghost:hover { box-shadow: none; color: var(--accent); border-color: var(--accent); }
+
+    /* ===== En-tête ===== */
+    header { padding: 100px 0 80px; }
+    header .photo {
+      display: block; width: 96px; height: 96px; border-radius: 50%;
+      object-fit: cover; border: 3px solid var(--bg-soft); margin-bottom: 22px;
+    }
+    header .tag {
+      display: inline-block; font-size: .85rem; font-weight: 500; color: var(--accent);
+      background: var(--bg-soft); border: 1px solid var(--border);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 22px;
+    }
+    header h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); }
+    header h1 span { color: var(--accent); }
+    header .lead { font-size: 1.15rem; color: var(--muted); max-width: 620px; margin: 22px 0 34px; }
+    header .actions { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px; }
+    .stats div { border-top: 1px solid var(--border); padding-top: 14px; }
+    .stats strong { display: block; font-family: var(--serif); font-size: 2rem; font-weight: 400; }
+    .stats span { color: var(--muted); font-size: .9rem; }
+
+    /* ===== Sections ===== */
+    section { padding: 80px 0; }
+    section.soft { background: var(--bg-soft); }
+    .eyebrow { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+    section h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 8px 0 18px; }
+    .intro { color: var(--muted); max-width: 640px; margin-bottom: 40px; }
+
+    /* ===== Grilles de cartes ===== */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 24px;
+    }
+    .card .num { font-size: .8rem; color: var(--muted); }
+    .card h3 { font-size: 1.35rem; margin: 6px 0 8px; }
+    .card p { color: var(--muted); font-size: .95rem; }
+
+    /* ===== Méthode ===== */
+    .steps .card h3 { color: var(--accent); }
+
+    /* ===== Parcours (frise) ===== */
+    .timeline { border-left: 2px solid var(--border); padding-left: 28px; }
+    .job { position: relative; padding-bottom: 30px; }
+    .job::before {
+      content: ""; position: absolute; left: -35px; top: 7px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--accent);
+    }
+    .job.now::before { background: var(--accent); }
+    .job .dates { font-size: .85rem; color: var(--muted); }
+    .job h3 { font-size: 1.3rem; }
+    .job .company { font-weight: 600; color: var(--accent); }
+    .job p.desc { color: var(--muted); font-size: .95rem; margin-top: 4px; }
+
+    /* ===== Compétences ===== */
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skills span {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 16px; font-size: .9rem;
+    }
+
+    /* ===== Articles ===== */
+    .article { text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: border-color .15s; }
+    .article:hover { border-color: var(--accent); }
+    .article .read { margin-top: auto; padding-top: 14px; color: var(--accent); font-weight: 500; font-size: .92rem; }
+
+    /* ===== Contact ===== */
+    #contact { text-align: center; background: var(--text); color: #fff; }
+    #contact h2 { color: #fff; }
+    #contact .intro { color: #c3c9de; margin: 0 auto 34px; }
+    #contact .actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    #contact .btn.light { background: #fff; color: var(--text); }
+
+    footer { padding: 28px 0; text-align: center; color: var(--muted); font-size: .88rem; }
+
+    /* ===== Mobile ===== */
+    @media (max-width: 760px) {
+      nav ul { display: none; }
+      .grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      header { padding: 60px 0 50px; }
+      section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <a class="logo" href="#">Axel Tifrani</a>
+      <ul>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#expertises">Expertises</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="container">
+    <img class="photo" src="images/axel.jpg" alt="Photo d'Axel Tifrani">
+    <span class="tag">CEO de Logbrain · Architecte Data, IA &amp; Cloud</span>
+    <h1>La technologie avance.<br><span>J'aide vos équipes à suivre.</span></h1>
+    <p class="lead">
+      Je conçois et construis des plateformes data, IA et cloud avec les équipes, pas à côté :
+      on comprend la situation, on construit ensemble, et je vous laisse une solution
+      que vous savez faire tourner sans moi.
+    </p>
+    <div class="actions">
+      <a class="btn" href="https://www.logbrain.fr/fr/rdv" target="_blank">Prendre rendez-vous ↗</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/axel-tifrani/" target="_blank">Voir mon LinkedIn →</a>
+    </div>
+
+    <div class="stats">
+      <div><strong>15+</strong><span>ans en Data, IA &amp; Cloud</span></div>
+      <div><strong>2020</strong><span>création de Logbrain</span></div>
+      <div><strong>4</strong><span>écoles où j'enseigne</span></div>
+      <div><strong>5 400+</strong><span>abonnés LinkedIn</span></div>
+    </div>
+  </header>
+
+  <!-- ===== À PROPOS ===== -->
+  <section id="apropos" class="soft">
+    <div class="container">
+      <p class="eyebrow">À propos</p>
+      <h2>Un ingénieur qui conseille</h2>
+      <p class="intro">
+        Depuis plus de 15 ans, j'aide les organisations à concevoir, construire et faire grandir
+        des solutions data à fort impact : architecture de données, modélisation, cloud et IA générative.
+        Ceux qui cadrent un projet devraient être ceux qui le construisent : c'est la conviction
+        sur laquelle j'ai fondé Logbrain en 2020.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Aucune technologie imposée</h3>
+          <p>Je pars de ce que votre équipe sait déjà faire tourner. Les choix se jugent sur vos données, vos coûts et votre capacité à les exploiter.</p>
+        </div>
+        <div class="card">
+          <h3>Du cadrage à la production</h3>
+          <p>Pas de relais entre un consultant qui vend et une équipe qui découvre le sujet : je reste impliqué jusqu'à la mise en production.</p>
+        </div>
+        <div class="card">
+          <h3>J'enseigne ce que je pratique</h3>
+          <p>ESCP, ESME, MBA ESG, Galileo : expliquer clairement fait partie du métier, et c'est ce qui rend les équipes autonomes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERTISES ===== -->
+  <section id="expertises">
+    <div class="container">
+      <p class="eyebrow">Expertises</p>
+      <h2>Ce que je fais</h2>
+      <p class="intro">Plateformes data, IA générative, cloud et DevOps : des systèmes qui tiennent dans la durée.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="num">01</span>
+          <h3>Data Architecture &amp; Engineering</h3>
+          <p>Structurer la plateforme et les flux qui rendent vos données exploitables.</p>
+        </div>
+        <div class="card">
+          <span class="num">02</span>
+          <h3>Analytics &amp; BI</h3>
+          <p>Construire les indicateurs et tableaux de bord qui soutiennent les décisions.</p>
+        </div>
+        <div class="card">
+          <span class="num">03</span>
+          <h3>Intelligence artificielle</h3>
+          <p>Évaluer l'intérêt de l'IA et comparer les approches : RAG, fine-tuning, agents.</p>
+        </div>
+        <div class="card">
+          <span class="num">04</span>
+          <h3>Gouvernance de la donnée</h3>
+          <p>Clarifier les définitions, les responsabilités et les règles d'accès.</p>
+        </div>
+        <div class="card">
+          <span class="num">05</span>
+          <h3>Cloud Architecture</h3>
+          <p>Revoir l'architecture, préparer les migrations et maîtriser les coûts.</p>
+        </div>
+        <div class="card">
+          <span class="num">06</span>
+          <h3>DevOps &amp; DataOps</h3>
+          <p>Automatiser les déploiements et les contrôles pour livrer plus sereinement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MÉTHODE ===== -->
+  <section class="soft">
+    <div class="container">
+      <p class="eyebrow">Méthode</p>
+      <h2>Comprendre, construire, transmettre</h2>
+      <div class="grid steps">
+        <div class="card">
+          <span class="num">Étape 1</span>
+          <h3>Comprendre</h3>
+          <p>Du temps avec ceux qui utilisent et font tourner les systèmes. Un diagnostic franc, des options chiffrées, des priorités partagées.</p>
+        </div>
+        <div class="card">
+          <span class="num">Étape 2</span>
+          <h3>Construire</h3>
+          <p>Concevoir et livrer avec vos équipes, avec vos outils et vos rituels, jusqu'en production.</p>
+        </div>
+        <div class="card">
+          <span class="num">Étape 3</span>
+          <h3>Transmettre</h3>
+          <p>Une passation soignée pour que la solution continue de vivre sans moi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PARCOURS ===== -->
+  <section id="parcours">
+    <div class="container">
+      <p class="eyebrow">Parcours</p>
+      <h2>Expérience</h2>
+      <div class="timeline">
+        <div class="job now">
+          <p class="dates">Sept. 2020 – aujourd'hui · Paris</p>
+          <h3>Fondateur &amp; CEO — Senior Solution Architect</h3>
+          <p class="company">Logbrain</p>
+          <p class="desc">Cabinet de conseil et d'ingénierie en data, IA et cloud.</p>
+        </div>
+        <div class="job now">
+          <p class="dates">Nov. 2023 – aujourd'hui · Corbeil-Essonnes</p>
+          <h3>Senior Solutions Architect — Data, AI &amp; Cloud</h3>
+          <p class="company">Safran Aircraft Engines</p>
+          <p class="desc">Stratégie cloud et architecture data.</p>
+        </div>
+        <div class="job">
+          <p class="dates">2020 – 2024 · Dijon</p>
+          <h3>Data &amp; Cloud Architect Engineer</h3>
+          <p class="company">APRR</p>
+          <p class="desc">Data Warehouse, dbt, plateforme data cloud.</p>
+        </div>
+        <div class="job">
+          <p class="dates">2020 – 2023 · Charenton-le-Pont</p>
+          <h3>Data &amp; Cloud Architect Engineer</h3>
+          <p class="company">Groupe BPCE</p>
+          <p class="desc">Architecture data sur AWS.</p>
+        </div>
+        <div class="job">
+          <p class="dates">2019 – 2020 · Berlin</p>
+          <h3>Data &amp; Cloud Architect Engineer</h3>
+          <p class="company">Axel Springer SE</p>
+        </div>
+        <div class="job">
+          <p class="dates">2016 – 2019 · Paris</p>
+          <h3>Lead Data Architect &amp; Engineer</h3>
+          <p class="company">Le Figaro</p>
+        </div>
+        <div class="job">
+          <p class="dates">Depuis 2019</p>
+          <h3>Enseignant Big Data, Cloud, DevOps &amp; MLOps</h3>
+          <p class="company">ESCP Business School · ESME-Sudria · MBA ESG · Galileo</p>
+        </div>
+        <div class="job">
+          <p class="dates">2011</p>
+          <h3>Master MIAGE — Informatique décisionnelle</h3>
+          <p class="company">Université Paris Dauphine – PSL</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.5rem; margin:40px 0 16px;">Compétences</h3>
+      <div class="skills">
+        <span>Architecture Data</span><span>Data Mesh</span><span>Modélisation</span>
+        <span>IA générative</span><span>LLM &amp; RAG</span><span>AWS</span><span>GCP</span>
+        <span>dbt</span><span>Data Warehouse</span><span>Gouvernance</span>
+        <span>DevOps / MLOps</span><span>Stratégie Cloud</span><span>Formation</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ARTICLES ===== -->
+  <section id="articles" class="soft">
+    <div class="container">
+      <p class="eyebrow">Articles</p>
+      <h2>Ce que j'apprends sur le terrain</h2>
+      <p class="intro">Des articles sur les questions rencontrées en mission, publiés sur le blog Logbrain.</p>
+      <div class="grid">
+        <a class="card article" href="https://www.logbrain.fr/fr/blog/data-platform-palier-1-construite-par-des-humains" target="_blank">
+          <span class="num">DATA · 10 min</span>
+          <h3>Data platform, palier 1 : construite par des humains, pour des humains</h3>
+          <p>Data Mesh, data products, gouvernance : ce qu'il faut consolider avant l'arrivée des agents IA.</p>
+          <span class="read">Lire l'article →</span>
+        </a>
+        <a class="card article" href="https://www.logbrain.fr/fr/blog/llm-entreprise-buy-build-rag-fine-tuning" target="_blank">
+          <span class="num">IA · 16 min</span>
+          <h3>LLM en entreprise : acheter, RAG, fine-tuning ou entraîner le sien ?</h3>
+          <p>Comment choisir la bonne approche selon vos données et vos contraintes.</p>
+          <span class="read">Lire l'article →</span>
+        </a>
+        <a class="card article" href="https://www.logbrain.fr/fr/blog" target="_blank">
+          <span class="num">IA · 30 min</span>
+          <h3>Comment fonctionne un LLM : de votre question au premier mot</h3>
+          <p>Une explication claire de ce qui se passe à l'intérieur d'un modèle de langage.</p>
+          <span class="read">Tous les articles →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="container">
+      <p class="eyebrow">Contact</p>
+      <h2>Un projet Data, IA ou Cloud ?</h2>
+      <p class="intro">Un premier échange pour comprendre votre situation, pas pour vendre.</p>
+      <div class="actions">
+        <a class="btn" href="https://www.logbrain.fr/fr/rdv" target="_blank">Prendre rendez-vous ↗</a>
+        <a class="btn light" href="mailto:contact@logbrain.fr">contact@logbrain.fr</a>
+        <a class="btn light" href="https://www.linkedin.com/in/axel-tifrani/" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Axel Tifrani · <a href="https://www.logbrain.fr/fr" target="_blank">logbrain.fr</a>
+  </footer>
+
+</body>
+</html>
