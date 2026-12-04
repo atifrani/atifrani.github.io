@@ -3,491 +3,595 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Axel Tifrani — Data, IA & Cloud</title>
-  <meta name="description" content="Axel Tifrani, CEO de Logbrain et architecte Data, IA & Cloud. 15 ans d'expérience, enseignant à l'ESCP et l'ESME.">
-
-  <!-- Polices : une serif élégante pour les titres (comme logbrain.fr) + une sans-serif lisible pour le texte -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Axel Tifrani — Architecte Data, IA & Cloud</title>
+  <meta name="description" content="Axel Tifrani, fondateur de Logbrain. 15 ans de missions Data, IA et Cloud, de Le Figaro à Safran. Premier échange sur rendez-vous.">
 
   <style>
-    /* ===== Couleurs reprises de logbrain.fr (modifie-les ici pour changer tout le thème) ===== */
+    /* ===== Police de signalétique (fichiers dans assets/fonts) ===== */
+    @font-face {
+      font-family: "Atkinson Hyperlegible Next";
+      font-weight: 200 800;
+      font-display: swap;
+      src: url("assets/fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Atkinson Hyperlegible Next";
+      font-weight: 200 800;
+      font-display: swap;
+      src: url("assets/fonts/atkinson-hyperlegible-next-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+A720-A7FF;
+    }
+
+    /* ===== Couleurs du plan : une couleur par ligne, le rouge est réservé à l'action ===== */
     :root {
-      --bg: #ffffff;
-      --bg-soft: #f5f7fc;
-      --text: #161f43;      /* bleu nuit des titres Logbrain */
-      --muted: #5a6382;
-      --accent: #356de6;    /* bleu des boutons Logbrain */
-      --border: #e4e8f2;
-      --serif: "Newsreader", Georgia, serif;
-      --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --paper: #ffffff;
+      --paper-2: #f3f3f1;
+      --ink: #1d1d1b;
+      --ink-2: #4a4a46;
+      --rule: #d9d9d4;
+      --plaque: #13234b;        /* bleu nuit des plaques de station */
+      --plaque-text: #ffffff;
+      --data: #ffcd00;          /* ligne Data */
+      --cloud: #003ca6;         /* ligne Cloud */
+      --ia: #00814f;            /* ligne IA */
+      --teach: #8d5ba6;         /* ligne Enseignement */
+      --action: #d7141a;        /* terminus : prendre rendez-vous */
+      --action-dark: #a50f14;
+      --font: "Atkinson Hyperlegible Next", "Segoe UI", sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
+    html { scroll-behavior: smooth; scrollbar-color: var(--plaque) var(--paper-2); }
     body {
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      font-family: var(--font);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 1.0625rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--data); color: var(--ink); }
+    a { color: inherit; text-underline-offset: 0.2em; }
+    :focus-visible { outline: 3px solid var(--cloud); outline-offset: 3px; border-radius: 4px; }
+    h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* ===== Plaque émaillée : titres de section ===== */
+    .plaque {
+      display: inline-block;
+      background: var(--plaque); color: var(--plaque-text);
+      border-radius: 10px;
+      padding: 10px 22px 12px;
+      box-shadow: inset 0 0 0 3px var(--plaque), inset 0 0 0 5px rgba(255,255,255,.85);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      letter-spacing: -0.01em;
     }
 
-    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.15; }
-    a { color: var(--accent); }
+    /* ===== Pastilles de ligne (correspondances) ===== */
+    .ligne {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .8rem; font-weight: 700; line-height: 1;
+      padding: 5px 10px 5px 6px; border-radius: 999px;
+      background: var(--paper-2); color: var(--ink);
+    }
+    .ligne::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+    .l-data { --c: var(--data); }
+    .l-cloud { --c: var(--cloud); }
+    .l-ia { --c: var(--ia); }
+    .l-teach { --c: var(--teach); }
+
+    /* ===== Bouton terminus ===== */
+    .terminus {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--action); color: #fff; text-decoration: none;
+      font-weight: 700; font-size: 1.1rem;
+      padding: 14px 22px 14px 16px; border-radius: 999px;
+      box-shadow: 0 4px 10px -4px rgba(0, 0, 0, .35);
+      transition: background .2s, transform .2s cubic-bezier(.16,1,.3,1);
+    }
+    .terminus:hover { background: var(--action-dark); transform: translateY(-2px); }
+    .terminus svg { flex: none; }
 
     /* ===== Menu ===== */
-    nav {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-    nav .container { display: flex; justify-content: space-between; align-items: center; height: 60px; }
-    nav .logo { font-family: var(--serif); font-size: 1.3rem; color: var(--text); text-decoration: none; }
-    nav ul { list-style: none; display: flex; gap: 24px; }
-    nav ul a { color: var(--muted); text-decoration: none; font-size: 0.92rem; }
-    nav ul a:hover { color: var(--accent); }
+    .top { border-bottom: 1px solid var(--rule); background: var(--paper); position: sticky; top: 0; z-index: 20; }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; }
+    .brand-mark { width: 28px; height: 28px; }
+    .top nav ul { list-style: none; display: flex; gap: 22px; }
+    .top nav a { text-decoration: none; color: var(--ink-2); font-size: .95rem; }
+    .top nav a:hover { color: var(--ink); text-decoration: underline; }
+    .top .rdv { font-size: .95rem; padding: 9px 16px 9px 12px; }
 
-    /* ===== Boutons ===== */
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 24px; border-radius: 6px;
-      background: var(--accent); color: #fff; text-decoration: none; font-weight: 500;
-      transition: transform .15s, box-shadow .15s;
+    /* ===== Premier écran : plaque + plan ===== */
+    .hero { padding: 48px 0 40px; }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: center; }
+    .hero-plaque {
+      background: var(--plaque); color: var(--plaque-text);
+      border-radius: 16px; padding: 32px;
+      box-shadow: inset 0 0 0 4px var(--plaque), inset 0 0 0 7px rgba(255,255,255,.9);
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(53, 109, 230, .25); }
-    .btn.ghost { background: transparent; color: var(--text); border-bottom: 1px solid var(--text); border-radius: 0; padding: 12px 4px; }
-    .btn.ghost:hover { box-shadow: none; color: var(--accent); border-color: var(--accent); }
+    .hero-plaque .who { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .hero-plaque img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; }
+    .hero-plaque .role { font-size: 1.05rem; font-weight: 700; color: #c9d2ea; }
+    .hero-plaque .role span { white-space: nowrap; }
+    .hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); letter-spacing: -0.025em; font-weight: 800; }
+    .hero .offer { font-size: 1.15rem; color: #dfe5f4; margin: 12px 0 28px; max-width: 34ch; }
+    .hero .alt { display: block; margin-top: 16px; color: #c9d2ea; font-size: .95rem; }
 
-    /* ===== En-tête ===== */
-    header { padding: 100px 0 80px; }
-    header .photo {
-      display: block; width: 96px; height: 96px; border-radius: 50%;
-      object-fit: cover; border: 3px solid var(--bg-soft); margin-bottom: 22px;
-    }
-    header .tag {
-      display: inline-block; font-size: .85rem; font-weight: 500; color: var(--accent);
-      background: var(--bg-soft); border: 1px solid var(--border);
-      padding: 4px 12px; border-radius: 999px; margin-bottom: 22px;
-    }
-    header h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); }
-    header h1 span { color: var(--accent); }
-    header .lead { font-size: 1.15rem; color: var(--muted); max-width: 620px; margin: 22px 0 34px; }
-    header .actions { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+    .map-box { position: relative; }
+    .map { width: 100%; height: auto; display: block; }
+    .map .track { fill: none; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; transition: opacity .3s; }
+    .map .stop { fill: #fff; stroke: var(--ink); stroke-width: 3; }
+    .map .label { font-family: var(--font); font-size: 15px; font-weight: 700; fill: var(--ink); }
+    .map .year { font-family: var(--font); font-size: 12.5px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+    .map .hub { fill: #fff; stroke: var(--ink); stroke-width: 3.5; }
+    .map .hub-label { font-size: 19px; font-weight: 800; }
+    .map .group { transition: opacity .3s; }
+    .map[data-focus] .group { opacity: .12; }
+    .map[data-focus="data"] .g-data, .map[data-focus="cloud"] .g-cloud,
+    .map[data-focus="ia"] .g-ia, .map[data-focus="teach"] .g-teach { opacity: 1; }
 
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px; }
-    .stats div { border-top: 1px solid var(--border); padding-top: 14px; }
-    .stats strong { display: block; font-family: var(--serif); font-size: 2rem; font-weight: 400; }
-    .stats span { color: var(--muted); font-size: .9rem; }
+    .map-hint { display: none; font-size: .85rem; color: var(--ink-2); margin-top: 6px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .legend button { font: inherit; border: 1px solid var(--rule); cursor: pointer; padding: 7px 14px 7px 8px; font-size: .9rem; }
+    .legend button:hover, .legend button[aria-pressed="true"] { border-color: var(--ink); background: #fff; }
+
+    /* Les lignes se tracent une fois au chargement (désactivé si l'utilisateur réduit les animations) */
+    @media (prefers-reduced-motion: no-preference) {
+      .map .track { stroke-dasharray: 1; animation: trace 1.1s cubic-bezier(.16,1,.3,1) both; }
+      .map .g-cloud .track { animation-delay: .1s; }
+      .map .g-ia .track { animation-delay: .2s; }
+      .map .g-teach .track { animation-delay: .3s; }
+      @keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    }
 
     /* ===== Sections ===== */
-    section { padding: 80px 0; }
-    section.soft { background: var(--bg-soft); }
-    .eyebrow { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
-    section h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 8px 0 18px; }
-    .intro { color: var(--muted); max-width: 640px; margin-bottom: 40px; }
+    section { padding: 88px 0; }
+    section.alt-bg { background: var(--paper-2); }
+    .section-head { margin-bottom: 40px; max-width: 70ch; }
+    .section-head p { margin-top: 18px; color: var(--ink-2); font-size: 1.1rem; }
 
-    /* ===== Grilles de cartes ===== */
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .card {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 24px;
+    /* ===== Méthode : un trajet en trois stations ===== */
+    .trajet { position: relative; display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 24px; }
+    .trajet::before {
+      content: ""; position: absolute; left: 14px; right: 14px; top: 13px; height: 10px;
+      background: var(--ink); border-radius: 5px;
     }
-    .card .num { font-size: .8rem; color: var(--muted); }
-    .card h3 { font-size: 1.35rem; margin: 6px 0 8px; }
-    .card p { color: var(--muted); font-size: .95rem; }
-
-    /* ===== Méthode ===== */
-    .steps .card h3 { color: var(--accent); }
-
-    /* ===== Parcours (frise) ===== */
-    .timeline { border-left: 2px solid var(--border); padding-left: 28px; }
-    .job { position: relative; padding-bottom: 30px; }
-    .job::before {
-      content: ""; position: absolute; left: -35px; top: 7px;
-      width: 12px; height: 12px; border-radius: 50%;
-      background: var(--bg); border: 2px solid var(--accent);
+    .etape { position: relative; padding-top: 52px; }
+    .etape::before {
+      content: ""; position: absolute; left: 0; top: 0;
+      width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 4px solid var(--ink);
     }
-    .job.now::before { background: var(--accent); }
-    .job .dates { font-size: .85rem; color: var(--muted); }
-    .job h3 { font-size: 1.3rem; }
-    .job .company { font-weight: 600; color: var(--accent); }
-    .job p.desc { color: var(--muted); font-size: .95rem; margin-top: 4px; }
+    .etape h3 { font-size: 1.5rem; margin-bottom: 8px; }
+    .etape p { color: var(--ink-2); max-width: 36ch; }
+    .etape.fin::before { background: var(--action); border-color: var(--action); }
+    .etape.fin h3 { color: var(--action); }
 
-    /* ===== Compétences ===== */
-    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
-    .skills span {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 999px;
-      padding: 6px 16px; font-size: .9rem;
+    /* ===== Parcours : ligne verticale ===== */
+    .parcours { list-style: none; position: relative; max-width: 820px; }
+    .parcours::before { content: ""; position: absolute; left: 13px; top: 8px; bottom: 8px; width: 10px; background: var(--ink); border-radius: 5px; }
+    .parcours li { position: relative; padding: 0 0 36px 64px; }
+    .parcours li::before {
+      content: ""; position: absolute; left: 0; top: 2px;
+      width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 4px solid var(--ink);
     }
+    .parcours li.now::before { background: var(--ink); box-shadow: inset 0 0 0 6px #fff; }
+    .parcours .when { font-size: .9rem; color: var(--ink-2); }
+    .parcours h3 { font-size: 1.35rem; margin: 2px 0 2px; }
+    .parcours .org { font-weight: 700; }
+    .parcours p.desc { color: var(--ink-2); margin-top: 4px; max-width: 62ch; }
+    .parcours .corr { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 
-    /* ===== Articles ===== */
-    .article { text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: border-color .15s; }
-    .article:hover { border-color: var(--accent); }
-    .article .read { margin-top: auto; padding-top: 14px; color: var(--accent); font-weight: 500; font-size: .92rem; }
+    /* ===== Expertises : le plan des lignes ===== */
+    .reseau { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; }
+    .reseau div { display: grid; grid-template-columns: 14px 1fr; column-gap: 18px; padding: 22px 0; border-top: 1px solid var(--rule); }
+    .reseau div::before { content: ""; grid-row: 1 / span 2; width: 10px; border-radius: 5px; background: var(--c); }
+    .reseau h3 { font-size: 1.25rem; }
+    .reseau p { color: var(--ink-2); }
+    .outils { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; }
+    .outils span { border: 1px solid var(--rule); border-radius: 999px; padding: 5px 14px; font-size: .92rem; background: #fff; }
+
+    /* ===== Listes de type tableau des départs (articles, dépôts, activité) ===== */
+    .depart { list-style: none; border-top: 2px solid var(--ink); }
+    .depart li { border-bottom: 1px solid var(--rule); }
+    .depart a, .depart .row {
+      display: grid; grid-template-columns: 9.5rem 1fr auto; gap: 20px; align-items: baseline;
+      padding: 18px 4px; text-decoration: none;
+    }
+    .depart a:hover { background: var(--paper-2); }
+    .depart a:hover .go { transform: translateX(4px); }
+    .depart h3 { font-size: 1.2rem; }
+    .depart p { color: var(--ink-2); font-size: .98rem; margin-top: 2px; }
+    .depart .meta { font-size: .9rem; color: var(--ink-2); }
+    .depart .go { transition: transform .2s cubic-bezier(.16,1,.3,1); align-self: center; }
 
     /* ===== GitHub ===== */
-    .gh-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px; }
-    .gh-stats div { border-top: 1px solid var(--border); padding-top: 12px; }
-    .gh-stats strong { display: block; font-family: var(--serif); font-size: 1.8rem; font-weight: 400; }
-    .gh-stats span { color: var(--muted); font-size: .88rem; }
-    .gh-chart {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
-      padding: 18px; margin-bottom: 36px; overflow-x: auto;
-    }
+    .gh-facts { font-size: 1.15rem; margin-bottom: 28px; max-width: 70ch; }
+    .gh-facts strong { font-variant-numeric: tabular-nums; }
+    .gh-chart { border: 1px solid var(--rule); border-radius: 12px; padding: 18px; background: #fff; margin-bottom: 48px; overflow-x: auto; }
     .gh-chart img { display: block; width: 100%; min-width: 640px; }
-    .repo .lang { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); margin-top: 12px; }
-    .repo .lang::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-    .activity { list-style: none; margin-top: 12px; }
-    .activity li {
-      display: flex; justify-content: space-between; gap: 16px;
-      padding: 12px 0; border-bottom: 1px solid var(--border); font-size: .95rem;
+    .sub { font-size: 1.35rem; margin-bottom: 14px; }
+    .activity { list-style: none; border-top: 2px solid var(--ink); margin-bottom: 20px; }
+    .activity li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 4px; border-bottom: 1px solid var(--rule); }
+    .activity li span { color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .text-link { font-weight: 700; color: var(--cloud); }
+
+    /* ===== Terminus (contact) ===== */
+    .fin-ligne { background: var(--plaque); color: #fff; padding: 96px 0; }
+    .fin-ligne .wrap { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
+    .fin-ligne .sign {
+      width: 120px; height: 120px; border-radius: 50%; background: var(--action);
+      display: grid; place-items: center; font-weight: 800; font-size: 1.05rem; text-align: center; line-height: 1.1;
+      outline: 3px solid #fff; outline-offset: 6px;
     }
-    .activity li span { color: var(--muted); white-space: nowrap; font-size: .85rem; }
+    .fin-ligne h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); letter-spacing: -0.02em; }
+    .fin-ligne p { color: #c9d2ea; font-size: 1.15rem; margin: 12px 0 28px; max-width: 52ch; }
+    .fin-ligne .others { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 22px; }
+    .fin-ligne .others a { color: #fff; font-weight: 700; }
+    .fin-ligne .terminus { box-shadow: none; border: 2px solid #fff; }
+    footer { padding: 28px 0; color: var(--ink-2); font-size: .9rem; }
 
-    /* ===== Contact ===== */
-    #contact { text-align: center; background: var(--text); color: #fff; }
-    #contact h2 { color: #fff; }
-    #contact .intro { color: #c3c9de; margin: 0 auto 34px; }
-    #contact .actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
-    #contact .btn.light { background: #fff; color: var(--text); }
-
-    footer { padding: 28px 0; text-align: center; color: var(--muted); font-size: .88rem; }
-
-    /* ===== Mobile ===== */
-    @media (max-width: 760px) {
-      nav ul { display: none; }
-      .grid { grid-template-columns: 1fr; }
-      .stats, .gh-stats { grid-template-columns: repeat(2, 1fr); }
-      .activity li { flex-direction: column; gap: 2px; }
-      header { padding: 60px 0 50px; }
-      section { padding: 60px 0; }
+    /* ===== Tablette et mobile ===== */
+    @media (max-width: 960px) {
+      .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+      .map-box { min-width: 0; }
+      .top nav { display: none; }
+      .reseau { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      section { padding: 64px 0; }
+      .hero { padding-top: 24px; }
+      .hero-plaque { padding: 24px; }
+      /* Sur téléphone, le plan garde une taille lisible et se parcourt en glissant */
+      .map-scroll { overflow-x: auto; margin: 0 -24px; padding: 0 24px; }
+      .map { min-width: 620px; }
+      .map-hint { display: block; }
+      .trajet { grid-template-columns: 1fr; gap: 0; }
+      .trajet::before { left: 13px; right: auto; top: 14px; bottom: 14px; width: 10px; height: auto; }
+      .etape { padding: 0 0 32px 60px; }
+      .depart a, .depart .row { grid-template-columns: 1fr auto; gap: 4px 16px; }
+      .depart .meta { grid-column: 1 / -1; }
+      .fin-ligne .wrap { grid-template-columns: 1fr; }
+      .activity li { flex-direction: column; gap: 0; }
     }
   </style>
 </head>
 <body>
 
-  <nav>
-    <div class="container">
-      <a class="logo" href="#">Axel Tifrani</a>
-      <ul>
-        <li><a href="#apropos">À propos</a></li>
-        <li><a href="#expertises">Expertises</a></li>
-        <li><a href="#parcours">Parcours</a></li>
-        <li><a href="#articles">Articles</a></li>
-        <li><a href="#github">GitHub</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <!-- ===== EN-TÊTE ===== -->
-  <header class="container">
-    <img class="photo" src="images/axel.jpg" alt="Photo d'Axel Tifrani">
-    <span class="tag">CEO de Logbrain · Architecte Data, IA &amp; Cloud</span>
-    <h1>La technologie avance.<br><span>J'aide vos équipes à suivre.</span></h1>
-    <p class="lead">
-      Je conçois et construis des plateformes data, IA et cloud avec les équipes, pas à côté :
-      on comprend la situation, on construit ensemble, et je vous laisse une solution
-      que vous savez faire tourner sans moi.
-    </p>
-    <div class="actions">
-      <a class="btn" href="https://www.logbrain.fr/fr/rdv" target="_blank">Prendre rendez-vous ↗</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/axel-tifrani/" target="_blank">Voir mon LinkedIn →</a>
-    </div>
-
-    <div class="stats">
-      <div><strong>15+</strong><span>ans en Data, IA &amp; Cloud</span></div>
-      <div><strong>2020</strong><span>création de Logbrain</span></div>
-      <div><strong>4</strong><span>écoles où j'enseigne</span></div>
-      <div><strong>5 400+</strong><span>abonnés LinkedIn</span></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#">
+        <!-- Pictogramme : une station de correspondance -->
+        <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+          <rect x="2" y="9" width="24" height="10" rx="5" fill="#fff" stroke="#1d1d1b" stroke-width="3"/>
+          <circle cx="9" cy="14" r="2" fill="#1d1d1b"/><circle cx="19" cy="14" r="2" fill="#1d1d1b"/>
+        </svg>
+        Axel Tifrani
+      </a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#methode">Méthode</a></li>
+          <li><a href="#parcours">Parcours</a></li>
+          <li><a href="#expertises">Expertises</a></li>
+          <li><a href="#articles">Articles</a></li>
+          <li><a href="#github">GitHub</a></li>
+        </ul>
+      </nav>
+      <a class="terminus rdv" href="https://www.logbrain.fr/fr/rdv" target="_blank" rel="noopener">Rendez-vous</a>
     </div>
   </header>
 
-  <!-- ===== À PROPOS ===== -->
-  <section id="apropos" class="soft">
-    <div class="container">
-      <p class="eyebrow">À propos</p>
-      <h2>Un ingénieur qui conseille</h2>
-      <p class="intro">
-        Depuis plus de 15 ans, j'aide les organisations à concevoir, construire et faire grandir
-        des solutions data à fort impact : architecture de données, modélisation, cloud et IA générative.
-        Ceux qui cadrent un projet devraient être ceux qui le construisent : c'est la conviction
-        sur laquelle j'ai fondé Logbrain en 2020.
-      </p>
-      <div class="grid">
-        <div class="card">
-          <h3>Aucune technologie imposée</h3>
-          <p>Je pars de ce que votre équipe sait déjà faire tourner. Les choix se jugent sur vos données, vos coûts et votre capacité à les exploiter.</p>
+  <main>
+    <!-- ===== PREMIER ÉCRAN ===== -->
+    <section class="hero" aria-label="Présentation">
+      <div class="wrap">
+        <div class="hero-plaque">
+          <div class="who">
+            <img src="images/axel.jpg" alt="Portrait d'Axel Tifrani" width="64" height="64">
+            <h1>Axel Tifrani</h1>
+          </div>
+          <p class="role"><span>Fondateur de Logbrain</span> · <span>Architecte Data, IA &amp; Cloud</span></p>
+          <p class="offer">15 ans à concevoir des plateformes data et cloud, de Le Figaro à Safran. Je cadre votre projet, je le construis avec vos équipes, puis je vous le laisse.</p>
+          <a class="terminus" href="https://www.logbrain.fr/fr/rdv" target="_blank" rel="noopener">
+            <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#fff"/><circle cx="13" cy="13" r="5" fill="#d7141a"/></svg>
+            Prendre rendez-vous
+          </a>
+          <a class="alt" href="mailto:contact@logbrain.fr">ou écrire à contact@logbrain.fr</a>
         </div>
-        <div class="card">
-          <h3>Du cadrage à la production</h3>
-          <p>Pas de relais entre un consultant qui vend et une équipe qui découvre le sujet : je reste impliqué jusqu'à la mise en production.</p>
-        </div>
-        <div class="card">
-          <h3>J'enseigne ce que je pratique</h3>
-          <p>ESCP, ESME, MBA ESG, Galileo : expliquer clairement fait partie du métier, et c'est ce qui rend les équipes autonomes.</p>
+
+        <div class="map-box">
+          <!-- Plan du parcours : chaque ligne est un domaine, chaque station une mission réelle -->
+          <div class="map-scroll">
+          <svg class="map" id="plan" viewBox="0 0 700 520" role="img" aria-labelledby="plan-titre">
+            <title id="plan-titre">Plan du parcours : les lignes Data, Cloud, IA et Enseignement convergent vers Logbrain</title>
+
+            <g class="group g-data">
+              <path class="track" pathLength="1" stroke="#ffcd00" d="M60 90 H250 L340 180 L370 210 V250"/>
+              <circle class="stop" cx="60" cy="90" r="9"/><circle class="stop" cx="150" cy="90" r="9"/>
+              <circle class="stop" cx="250" cy="90" r="9"/><circle class="stop" cx="310" cy="150" r="9"/>
+              <text class="label" x="40" y="62">Dauphine</text><text class="year" x="40" y="128">2011</text>
+              <text class="label" x="126" y="62">Le Figaro</text><text class="year" x="126" y="128">2016</text>
+              <text class="label" x="226" y="62">Axel Springer</text><text class="year" x="226" y="128">2019</text>
+              <text class="label" x="327" y="146">APRR</text><text class="year" x="327" y="164">2020</text>
+            </g>
+
+            <g class="group g-cloud">
+              <path class="track" pathLength="1" stroke="#003ca6" d="M70 450 H270 L370 350 V266 H560"/>
+              <circle class="stop" cx="70" cy="450" r="9"/>
+              <text class="label" x="50" y="482">Groupe BPCE</text><text class="year" x="50" y="500">2020</text>
+            </g>
+
+            <g class="group g-ia">
+              <path class="track" pathLength="1" stroke="#00814f" d="M380 280 H560 L620 340 V430"/>
+              <circle class="stop" cx="620" cy="430" r="9"/>
+              <text class="label" x="520" y="462">Articles LLM</text><text class="year" x="520" y="480">2026</text>
+            </g>
+
+            <g class="group g-teach">
+              <path class="track" pathLength="1" stroke="#8d5ba6" d="M380 250 L450 180 H660"/>
+              <circle class="stop" cx="450" cy="180" r="9"/><circle class="stop" cx="550" cy="180" r="9"/>
+              <circle class="stop" cx="650" cy="180" r="9"/>
+              <text class="label" x="426" y="156">MBA ESG</text><text class="year" x="440" y="214">2019</text>
+              <text class="label" x="530" y="156">ESME</text><text class="year" x="530" y="214">2020</text>
+              <text class="label" x="626" y="156">ESCP</text><text class="year" x="626" y="214">2022</text>
+            </g>
+
+            <!-- Correspondances -->
+            <rect class="hub" x="356" y="236" width="38" height="58" rx="19"/>
+            <text class="label hub-label" x="220" y="300">Logbrain</text>
+            <text class="year" x="220" y="318">depuis 2020</text>
+            <rect class="hub" x="546" y="252" width="28" height="42" rx="14"/>
+            <text class="label" x="540" y="324" text-anchor="end">Safran</text>
+            <text class="year" x="540" y="342" text-anchor="end">depuis 2023</text>
+          </svg>
+          </div>
+          <span class="map-hint">Faites glisser le plan pour tout voir →</span>
+
+          <div class="legend" role="group" aria-label="Isoler une ligne sur le plan">
+            <button class="ligne l-data" data-line="data" aria-pressed="false">Data</button>
+            <button class="ligne l-cloud" data-line="cloud" aria-pressed="false">Cloud</button>
+            <button class="ligne l-ia" data-line="ia" aria-pressed="false">IA</button>
+            <button class="ligne l-teach" data-line="teach" aria-pressed="false">Enseignement</button>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== EXPERTISES ===== -->
-  <section id="expertises">
-    <div class="container">
-      <p class="eyebrow">Expertises</p>
-      <h2>Ce que je fais</h2>
-      <p class="intro">Plateformes data, IA générative, cloud et DevOps : des systèmes qui tiennent dans la durée.</p>
-      <div class="grid">
-        <div class="card">
-          <span class="num">01</span>
-          <h3>Data Architecture &amp; Engineering</h3>
-          <p>Structurer la plateforme et les flux qui rendent vos données exploitables.</p>
+    <!-- ===== MÉTHODE ===== -->
+    <section id="methode" class="alt-bg">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="plaque">Un trajet en trois stations</h2>
+          <p>Ceux qui cadrent votre projet sont ceux qui le construisent. Pas de relais entre un consultant qui vend et une équipe qui découvre le sujet.</p>
         </div>
-        <div class="card">
-          <span class="num">02</span>
-          <h3>Analytics &amp; BI</h3>
-          <p>Construire les indicateurs et tableaux de bord qui soutiennent les décisions.</p>
-        </div>
-        <div class="card">
-          <span class="num">03</span>
-          <h3>Intelligence artificielle</h3>
-          <p>Évaluer l'intérêt de l'IA et comparer les approches : RAG, fine-tuning, agents.</p>
-        </div>
-        <div class="card">
-          <span class="num">04</span>
-          <h3>Gouvernance de la donnée</h3>
-          <p>Clarifier les définitions, les responsabilités et les règles d'accès.</p>
-        </div>
-        <div class="card">
-          <span class="num">05</span>
-          <h3>Cloud Architecture</h3>
-          <p>Revoir l'architecture, préparer les migrations et maîtriser les coûts.</p>
-        </div>
-        <div class="card">
-          <span class="num">06</span>
-          <h3>DevOps &amp; DataOps</h3>
-          <p>Automatiser les déploiements et les contrôles pour livrer plus sereinement.</p>
+        <div class="trajet">
+          <div class="etape">
+            <h3>Comprendre</h3>
+            <p>Du temps avec ceux qui utilisent et font tourner vos systèmes. Un diagnostic franc, des options chiffrées, des priorités partagées.</p>
+          </div>
+          <div class="etape">
+            <h3>Construire</h3>
+            <p>Je conçois et livre avec vos équipes, vos outils et vos rituels, jusqu'en production. Aucune technologie imposée.</p>
+          </div>
+          <div class="etape">
+            <h3>Transmettre</h3>
+            <p>Une passation soignée. J'enseigne ce que je pratique&nbsp;: c'est ce qui rend vos équipes autonomes.</p>
+          </div>
+          <div class="etape fin">
+            <h3>Votre équipe, autonome</h3>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== MÉTHODE ===== -->
-  <section class="soft">
-    <div class="container">
-      <p class="eyebrow">Méthode</p>
-      <h2>Comprendre, construire, transmettre</h2>
-      <div class="grid steps">
-        <div class="card">
-          <span class="num">Étape 1</span>
-          <h3>Comprendre</h3>
-          <p>Du temps avec ceux qui utilisent et font tourner les systèmes. Un diagnostic franc, des options chiffrées, des priorités partagées.</p>
+    <!-- ===== PARCOURS ===== -->
+    <section id="parcours">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="plaque">Les stations du parcours</h2>
         </div>
-        <div class="card">
-          <span class="num">Étape 2</span>
-          <h3>Construire</h3>
-          <p>Concevoir et livrer avec vos équipes, avec vos outils et vos rituels, jusqu'en production.</p>
+        <ol class="parcours" reversed>
+          <li class="now">
+            <p class="when num">Depuis septembre 2020 · Paris</p>
+            <h3>Fondateur et architecte principal</h3>
+            <p class="org">Logbrain</p>
+            <p class="desc">Cabinet de conseil et d'ingénierie en data, IA et cloud. Plateformes data, IA générative, cloud et DevOps, avec les équipes clientes.</p>
+            <div class="corr"><span class="ligne l-data">Data</span><span class="ligne l-cloud">Cloud</span><span class="ligne l-ia">IA</span></div>
+          </li>
+          <li class="now">
+            <p class="when num">Depuis novembre 2023 · Corbeil-Essonnes</p>
+            <h3>Senior Solutions Architect, Data, IA &amp; Cloud</h3>
+            <p class="org">Safran Aircraft Engines</p>
+            <p class="desc">Stratégie cloud et architecture data.</p>
+            <div class="corr"><span class="ligne l-cloud">Cloud</span><span class="ligne l-ia">IA</span></div>
+          </li>
+          <li>
+            <p class="when num">2020 – 2024 · Dijon</p>
+            <h3>Architecte Data &amp; Cloud</h3>
+            <p class="org">APRR</p>
+            <p class="desc">Data warehouse et transformations dbt sur une plateforme data cloud.</p>
+            <div class="corr"><span class="ligne l-data">Data</span></div>
+          </li>
+          <li>
+            <p class="when num">2020 – 2023 · Charenton-le-Pont</p>
+            <h3>Architecte Data &amp; Cloud</h3>
+            <p class="org">Groupe BPCE</p>
+            <p class="desc">Architecture data sur AWS.</p>
+            <div class="corr"><span class="ligne l-cloud">Cloud</span></div>
+          </li>
+          <li>
+            <p class="when num">2019 – 2020 · Berlin</p>
+            <h3>Architecte Data &amp; Cloud</h3>
+            <p class="org">Axel Springer SE</p>
+            <div class="corr"><span class="ligne l-data">Data</span><span class="ligne l-cloud">Cloud</span></div>
+          </li>
+          <li>
+            <p class="when num">2016 – 2019 · Paris</p>
+            <h3>Lead Data Architect &amp; Engineer</h3>
+            <p class="org">Le Figaro</p>
+            <div class="corr"><span class="ligne l-data">Data</span></div>
+          </li>
+          <li>
+            <p class="when num">Depuis 2019</p>
+            <h3>Enseignant Big Data, Cloud, DevOps &amp; MLOps</h3>
+            <p class="org">ESCP · ESME · MBA ESG · Galileo</p>
+            <div class="corr"><span class="ligne l-teach">Enseignement</span></div>
+          </li>
+          <li>
+            <p class="when num">2011</p>
+            <h3>Master MIAGE, informatique décisionnelle</h3>
+            <p class="org">Université Paris Dauphine – PSL</p>
+            <div class="corr"><span class="ligne l-data">Data</span></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== EXPERTISES ===== -->
+    <section id="expertises" class="alt-bg">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="plaque">Le réseau des expertises</h2>
+          <p>Des systèmes qui tiennent dans la durée, sur la technologie que votre équipe sait déjà faire tourner.</p>
         </div>
-        <div class="card">
-          <span class="num">Étape 3</span>
-          <h3>Transmettre</h3>
-          <p>Une passation soignée pour que la solution continue de vivre sans moi.</p>
+        <div class="reseau">
+          <div class="l-data"><h3>Data Architecture &amp; Engineering</h3><p>Structurer la plateforme et les flux qui rendent vos données exploitables.</p></div>
+          <div class="l-cloud"><h3>Cloud Architecture</h3><p>Revoir l'architecture, préparer les migrations, maîtriser les coûts.</p></div>
+          <div class="l-data"><h3>Analytics &amp; BI</h3><p>Les indicateurs et tableaux de bord qui soutiennent les décisions.</p></div>
+          <div class="l-ia"><h3>Intelligence artificielle</h3><p>Évaluer l'intérêt de l'IA et comparer les approches&nbsp;: RAG, fine-tuning, agents.</p></div>
+          <div class="l-data"><h3>Gouvernance de la donnée</h3><p>Définitions, responsabilités et règles d'accès clarifiées.</p></div>
+          <div class="l-cloud"><h3>DevOps &amp; DataOps</h3><p>Déploiements et contrôles automatisés pour livrer plus sereinement.</p></div>
+        </div>
+        <div class="outils" aria-label="Outils et technologies">
+          <span>AWS</span><span>GCP</span><span>Snowflake</span><span>dbt</span><span>Data Mesh</span>
+          <span>Data Warehouse</span><span>LLM &amp; RAG</span><span>Terraform</span><span>Python</span><span>Streamlit</span>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== PARCOURS ===== -->
-  <section id="parcours">
-    <div class="container">
-      <p class="eyebrow">Parcours</p>
-      <h2>Expérience</h2>
-      <div class="timeline">
-        <div class="job now">
-          <p class="dates">Sept. 2020 – aujourd'hui · Paris</p>
-          <h3>Fondateur &amp; CEO — Senior Solution Architect</h3>
-          <p class="company">Logbrain</p>
-          <p class="desc">Cabinet de conseil et d'ingénierie en data, IA et cloud.</p>
+    <!-- ===== ARTICLES ===== -->
+    <section id="articles">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="plaque">Prochains départs&nbsp;: mes articles</h2>
+          <p>Ce que j'apprends sur le terrain, publié sur le blog Logbrain.</p>
         </div>
-        <div class="job now">
-          <p class="dates">Nov. 2023 – aujourd'hui · Corbeil-Essonnes</p>
-          <h3>Senior Solutions Architect — Data, AI &amp; Cloud</h3>
-          <p class="company">Safran Aircraft Engines</p>
-          <p class="desc">Stratégie cloud et architecture data.</p>
+        <ul class="depart">
+          <li><a href="https://www.logbrain.fr/fr/blog/data-platform-palier-1-construite-par-des-humains" target="_blank" rel="noopener">
+            <span class="meta"><span class="ligne l-data">Data</span> 10 min</span>
+            <span><h3>Data platform, palier&nbsp;1&nbsp;: construite par des humains, pour des humains</h3><p>Ce qu'il faut consolider avant l'arrivée des agents IA.</p></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a></li>
+          <li><a href="https://www.logbrain.fr/fr/blog/llm-entreprise-buy-build-rag-fine-tuning" target="_blank" rel="noopener">
+            <span class="meta"><span class="ligne l-ia">IA</span> 16 min</span>
+            <span><h3>LLM en entreprise&nbsp;: acheter, RAG, fine-tuning ou entraîner le sien&nbsp;?</h3><p>Choisir la bonne approche selon vos données et vos contraintes.</p></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a></li>
+          <li><a href="https://www.logbrain.fr/fr/blog" target="_blank" rel="noopener">
+            <span class="meta"><span class="ligne l-ia">IA</span> 30 min</span>
+            <span><h3>Comment fonctionne un LLM&nbsp;: de votre question au premier mot</h3><p>Ce qui se passe à l'intérieur d'un modèle de langage, expliqué simplement.</p></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== GITHUB ===== -->
+    <section id="github" class="alt-bg">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="plaque">En open source</h2>
         </div>
-        <div class="job">
-          <p class="dates">2020 – 2024 · Dijon</p>
-          <h3>Data &amp; Cloud Architect Engineer</h3>
-          <p class="company">APRR</p>
-          <p class="desc">Data Warehouse, dbt, plateforme data cloud.</p>
+        <p class="gh-facts">
+          <strong>176</strong> dépôts publics depuis <strong>2019</strong>&nbsp;: supports de cours, workshops et démos
+          sur AWS, Snowflake, dbt, Streamlit et l'IA générative. Python d'abord.
+        </p>
+
+        <!-- Contributions de l'année (image générée par ghchart.rshah.org) -->
+        <div class="gh-chart">
+          <img src="https://ghchart.rshah.org/13234b/atifrani" alt="Contributions GitHub d'Axel Tifrani sur les 12 derniers mois" loading="lazy">
         </div>
-        <div class="job">
-          <p class="dates">2020 – 2023 · Charenton-le-Pont</p>
-          <h3>Data &amp; Cloud Architect Engineer</h3>
-          <p class="company">Groupe BPCE</p>
-          <p class="desc">Architecture data sur AWS.</p>
-        </div>
-        <div class="job">
-          <p class="dates">2019 – 2020 · Berlin</p>
-          <h3>Data &amp; Cloud Architect Engineer</h3>
-          <p class="company">Axel Springer SE</p>
-        </div>
-        <div class="job">
-          <p class="dates">2016 – 2019 · Paris</p>
-          <h3>Lead Data Architect &amp; Engineer</h3>
-          <p class="company">Le Figaro</p>
-        </div>
-        <div class="job">
-          <p class="dates">Depuis 2019</p>
-          <h3>Enseignant Big Data, Cloud, DevOps &amp; MLOps</h3>
-          <p class="company">ESCP Business School · ESME-Sudria · MBA ESG · Galileo</p>
-        </div>
-        <div class="job">
-          <p class="dates">2011</p>
-          <h3>Master MIAGE — Informatique décisionnelle</h3>
-          <p class="company">Université Paris Dauphine – PSL</p>
+
+        <h3 class="sub">Dépôts à la une</h3>
+        <ul class="depart" style="margin-bottom:48px;">
+          <li><a href="https://github.com/atifrani/MyStepUp" target="_blank" rel="noopener">
+            <span class="meta"><span class="ligne l-teach">Cours</span> ★ 3</span>
+            <span><h3>MyStepUp</h3><p>Mes cours Data &amp; Cloud avec un fil rouge&nbsp;: DataCafé, une jeune entreprise pilotée par la donnée.</p></span>
+            <span class="go" aria-hidden="true">→</span></a></li>
+          <li><a href="https://github.com/atifrani/Modern-Data-Architecture" target="_blank" rel="noopener">
+            <span class="meta"><span class="ligne l-data">Data</span> ★ 7</span>
+            <span><h3>Modern Data Architecture</h3><p>Data lake, warehouse, lakehouse et Data Mesh en notebooks.</p></span>
+            <span class="go" aria-hidden="true">→</span></a></li>
+          <li><a href="https://github.com/atifrani/mgt_opl_env_dev" target="_blank" rel="noopener">
+            <span class="meta"><span class="ligne l-cloud">DevOps</span> ★ 6</span>
+            <span><h3>Management opérationnel</h3><p>Cours DevOps et environnements de développement.</p></span>
+            <span class="go" aria-hidden="true">→</span></a></li>
+          <li><a href="https://github.com/atifrani/Snowflake-workshop-escp" target="_blank" rel="noopener">
+            <span class="meta"><span class="ligne l-teach">ESCP</span></span>
+            <span><h3>Snowflake Workshop</h3><p>Labs pratiques Snowflake sur AWS pour les étudiants de l'ESCP.</p></span>
+            <span class="go" aria-hidden="true">→</span></a></li>
+          <li><a href="https://github.com/atifrani/fastapi-tutoriel" target="_blank" rel="noopener">
+            <span class="meta"><span class="ligne l-cloud">API</span> ★ 3</span>
+            <span><h3>FastAPI Tutoriel</h3><p>Créer sa première API REST en Python, pas à pas.</p></span>
+            <span class="go" aria-hidden="true">→</span></a></li>
+        </ul>
+
+        <h3 class="sub">Activité récente</h3>
+        <!-- Rempli automatiquement par le script en bas de page -->
+        <ul class="activity" id="gh-activity">
+          <li>Chargement de l'activité GitHub…</li>
+        </ul>
+        <a class="text-link" href="https://github.com/atifrani" target="_blank" rel="noopener">Tout voir sur GitHub →</a>
+      </div>
+    </section>
+
+    <!-- ===== TERMINUS ===== -->
+    <section class="fin-ligne" id="contact">
+      <div class="wrap">
+        <div class="sign" aria-hidden="true">Terminus</div>
+        <div>
+          <h2>Un projet Data, IA ou Cloud&nbsp;?</h2>
+          <p>Un premier échange pour comprendre votre situation, pas pour vendre.</p>
+          <a class="terminus" href="https://www.logbrain.fr/fr/rdv" target="_blank" rel="noopener">
+            <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#fff"/><circle cx="13" cy="13" r="5" fill="#d7141a"/></svg>
+            Prendre rendez-vous
+          </a>
+          <div class="others">
+            <a href="mailto:contact@logbrain.fr">contact@logbrain.fr</a>
+            <a href="https://www.linkedin.com/in/axel-tifrani/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://www.logbrain.fr/fr" target="_blank" rel="noopener">logbrain.fr</a>
+          </div>
         </div>
       </div>
-
-      <h3 style="font-size:1.5rem; margin:40px 0 16px;">Compétences</h3>
-      <div class="skills">
-        <span>Architecture Data</span><span>Data Mesh</span><span>Modélisation</span>
-        <span>IA générative</span><span>LLM &amp; RAG</span><span>AWS</span><span>GCP</span>
-        <span>dbt</span><span>Data Warehouse</span><span>Gouvernance</span>
-        <span>DevOps / MLOps</span><span>Stratégie Cloud</span><span>Formation</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== ARTICLES ===== -->
-  <section id="articles" class="soft">
-    <div class="container">
-      <p class="eyebrow">Articles</p>
-      <h2>Ce que j'apprends sur le terrain</h2>
-      <p class="intro">Des articles sur les questions rencontrées en mission, publiés sur le blog Logbrain.</p>
-      <div class="grid">
-        <a class="card article" href="https://www.logbrain.fr/fr/blog/data-platform-palier-1-construite-par-des-humains" target="_blank">
-          <span class="num">DATA · 10 min</span>
-          <h3>Data platform, palier 1 : construite par des humains, pour des humains</h3>
-          <p>Data Mesh, data products, gouvernance : ce qu'il faut consolider avant l'arrivée des agents IA.</p>
-          <span class="read">Lire l'article →</span>
-        </a>
-        <a class="card article" href="https://www.logbrain.fr/fr/blog/llm-entreprise-buy-build-rag-fine-tuning" target="_blank">
-          <span class="num">IA · 16 min</span>
-          <h3>LLM en entreprise : acheter, RAG, fine-tuning ou entraîner le sien ?</h3>
-          <p>Comment choisir la bonne approche selon vos données et vos contraintes.</p>
-          <span class="read">Lire l'article →</span>
-        </a>
-        <a class="card article" href="https://www.logbrain.fr/fr/blog" target="_blank">
-          <span class="num">IA · 30 min</span>
-          <h3>Comment fonctionne un LLM : de votre question au premier mot</h3>
-          <p>Une explication claire de ce qui se passe à l'intérieur d'un modèle de langage.</p>
-          <span class="read">Tous les articles →</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== GITHUB ===== -->
-  <section id="github">
-    <div class="container">
-      <p class="eyebrow">GitHub</p>
-      <h2>Mon activité open source</h2>
-      <p class="intro">
-        Supports de cours, workshops et démos : je partage sur GitHub ce que j'enseigne
-        et ce que j'expérimente en mission (AWS, Snowflake, dbt, Streamlit, IA générative).
-      </p>
-
-      <div class="gh-stats">
-        <div><strong>176</strong><span>dépôts publics</span></div>
-        <div><strong>2019</strong><span>sur GitHub depuis</span></div>
-        <div><strong>65</strong><span>followers</span></div>
-        <div><strong>Python</strong><span>langage principal</span></div>
-      </div>
-
-      <!-- Graphique des contributions de l'année (image générée par ghchart.rshah.org) -->
-      <div class="gh-chart">
-        <img src="https://ghchart.rshah.org/356de6/atifrani" alt="Contributions GitHub d'Axel Tifrani sur les 12 derniers mois">
-      </div>
-
-      <h3 style="font-size:1.5rem; margin-bottom:16px;">Projets à la une</h3>
-      <div class="grid">
-        <a class="card article repo" href="https://github.com/atifrani/MyStepUp" target="_blank">
-          <span class="num">Cours · ★ 3</span>
-          <h3>MyStepUp</h3>
-          <p>Mes supports de cours Data &amp; Cloud (DevOps, architecture data, Snowflake, AWS, MLOps), avec un fil rouge : DataCafé.</p>
-          <span class="lang">Python</span>
-        </a>
-        <a class="card article repo" href="https://github.com/atifrani/Modern-Data-Architecture" target="_blank">
-          <span class="num">Architecture · ★ 7</span>
-          <h3>Modern Data Architecture</h3>
-          <p>Data lake, warehouse, lakehouse et Data Mesh : les patterns d'une plateforme data moderne, en notebooks.</p>
-          <span class="lang">Jupyter Notebook</span>
-        </a>
-        <a class="card article repo" href="https://github.com/atifrani/mgt_opl_env_dev" target="_blank">
-          <span class="num">DevOps · ★ 6</span>
-          <h3>Management opérationnel</h3>
-          <p>Cours sur le DevOps et les environnements de développement : enjeux, outils et bonnes pratiques.</p>
-          <span class="lang">Python</span>
-        </a>
-        <a class="card article repo" href="https://github.com/atifrani/Snowflake-workshop-escp" target="_blank">
-          <span class="num">Workshop · ESCP</span>
-          <h3>Snowflake Workshop</h3>
-          <p>Labs pratiques Snowflake sur AWS pour les étudiants de l'ESCP.</p>
-          <span class="lang">Snowflake</span>
-        </a>
-        <a class="card article repo" href="https://github.com/atifrani/duckdb-streamlit-training" target="_blank">
-          <span class="num">Formation</span>
-          <h3>DuckDB &amp; Streamlit</h3>
-          <p>Cours pour construire des applications data rapides avec DuckDB et Streamlit.</p>
-          <span class="lang">Python</span>
-        </a>
-        <a class="card article repo" href="https://github.com/atifrani/fastapi-tutoriel" target="_blank">
-          <span class="num">Tutoriel · ★ 3</span>
-          <h3>FastAPI Tutoriel</h3>
-          <p>Un tutoriel pas à pas pour créer sa première API REST en Python avec FastAPI.</p>
-          <span class="lang">Python</span>
-        </a>
-      </div>
-
-      <h3 style="font-size:1.5rem; margin:44px 0 4px;">Activité récente</h3>
-      <!-- Cette liste est remplie automatiquement par le JavaScript en bas de page -->
-      <ul class="activity" id="gh-activity">
-        <li>Chargement de l'activité GitHub…</li>
-      </ul>
-
-      <p style="margin-top:28px;">
-        <a class="btn ghost" href="https://github.com/atifrani" target="_blank">Voir tout mon GitHub →</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- ===== CONTACT ===== -->
-  <section id="contact">
-    <div class="container">
-      <p class="eyebrow">Contact</p>
-      <h2>Un projet Data, IA ou Cloud ?</h2>
-      <p class="intro">Un premier échange pour comprendre votre situation, pas pour vendre.</p>
-      <div class="actions">
-        <a class="btn" href="https://www.logbrain.fr/fr/rdv" target="_blank">Prendre rendez-vous ↗</a>
-        <a class="btn light" href="mailto:contact@logbrain.fr">contact@logbrain.fr</a>
-        <a class="btn light" href="https://www.linkedin.com/in/axel-tifrani/" target="_blank">LinkedIn</a>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer>
-    © 2026 Axel Tifrani · <a href="https://www.logbrain.fr/fr" target="_blank">logbrain.fr</a>
+    <div class="wrap">© 2026 Axel Tifrani</div>
   </footer>
 
   <script>
-    // Charge l'activité publique récente depuis l'API GitHub et l'affiche dans #gh-activity
-    const liste = document.getElementById("gh-activity");
+    // ===== 1. Légende du plan : cliquer sur une ligne l'isole =====
+    const plan = document.getElementById("plan");
+    document.querySelectorAll(".legend button").forEach(bouton => {
+      bouton.addEventListener("click", () => {
+        const ligne = bouton.dataset.line;
+        const dejaActive = plan.dataset.focus === ligne;
+        document.querySelectorAll(".legend button").forEach(b => b.setAttribute("aria-pressed", "false"));
+        if (dejaActive) {
+          delete plan.dataset.focus;
+        } else {
+          plan.dataset.focus = ligne;
+          bouton.setAttribute("aria-pressed", "true");
+        }
+      });
+    });
 
-    // Texte affiché pour chaque type d'événement GitHub (les autres types sont ignorés)
+    // ===== 2. Activité GitHub récente, lue depuis l'API publique =====
+    const liste = document.getElementById("gh-activity");
     const libelles = {
       PushEvent: "Mise à jour de",
       CreateEvent: "Création de",
@@ -499,7 +603,7 @@
     fetch("https://api.github.com/users/atifrani/events/public?per_page=50")
       .then(reponse => reponse.json())
       .then(evenements => {
-        // On garde les types connus, et un seul événement par couple (type, dépôt)
+        // Un seul événement par couple (type, dépôt), 6 au maximum
         const vus = new Set();
         const recents = evenements.filter(e => {
           const cle = e.type + e.repo.name;
@@ -512,25 +616,22 @@
         liste.innerHTML = "";
         recents.forEach(e => {
           const date = new Date(e.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
-          const depot = e.repo.name.replace("atifrani/", "");
-
           const li = document.createElement("li");
           const texte = document.createElement("div");
           const lien = document.createElement("a");
           lien.href = "https://github.com/" + e.repo.name;
           lien.target = "_blank";
-          lien.textContent = depot;
+          lien.rel = "noopener";
+          lien.textContent = e.repo.name.replace("atifrani/", "");
           texte.append(libelles[e.type] + " ", lien);
-          li.append(texte);
-
           const quand = document.createElement("span");
           quand.textContent = date;
-          li.append(quand);
+          li.append(texte, quand);
           liste.append(li);
         });
       })
       .catch(() => {
-        liste.innerHTML = '<li>Activité indisponible pour le moment. <a href="https://github.com/atifrani" target="_blank">Voir sur GitHub</a></li>';
+        liste.innerHTML = '<li>Activité indisponible pour le moment. <a href="https://github.com/atifrani" target="_blank" rel="noopener">Voir sur GitHub</a></li>';
       });
   </script>
 

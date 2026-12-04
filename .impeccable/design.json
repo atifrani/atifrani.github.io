@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T10:30:00Z",
+  "title": "Design System: Axel Tifrani, portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Signage White", "canonical": "#ffffff", "tonalRamp": ["#1d1d1b", "#3a3a37", "#5c5c58", "#80807b", "#a6a6a1", "#cbcbc6", "#ebebe8", "#ffffff"] },
+      "paper-2": { "role": "neutral", "displayName": "Platform Grey", "canonical": "#f3f3f1", "tonalRamp": ["#262624", "#43433f", "#63635e", "#868680", "#aaaaa4", "#cdcdc8", "#e6e6e3", "#f3f3f1"] },
+      "ink": { "role": "neutral", "displayName": "Signage Ink", "canonical": "#1d1d1b", "tonalRamp": ["#1d1d1b", "#33332f", "#4a4a46", "#6b6b66", "#8f8f8a", "#b4b4af", "#d9d9d4", "#f3f3f1"] },
+      "ink-2": { "role": "neutral", "displayName": "Secondary Ink", "canonical": "#4a4a46", "tonalRamp": ["#1d1d1b", "#33332f", "#4a4a46", "#6b6b66", "#8f8f8a", "#b4b4af", "#d9d9d4", "#f3f3f1"] },
+      "rule": { "role": "neutral", "displayName": "Rule Grey", "canonical": "#d9d9d4", "tonalRamp": ["#1d1d1b", "#33332f", "#4a4a46", "#6b6b66", "#8f8f8a", "#b4b4af", "#d9d9d4", "#f3f3f1"] },
+      "plaque": { "role": "primary", "displayName": "Plaque Navy", "canonical": "#13234b", "tonalRamp": ["#0b1530", "#13234b", "#233a6e", "#3d5592", "#6077b0", "#93a3cc", "#c9d2ea", "#eef1f9"] },
+      "plaque-text": { "role": "neutral", "displayName": "Plaque White", "canonical": "#ffffff", "tonalRamp": ["#13234b", "#3d5592", "#6077b0", "#93a3cc", "#c9d2ea", "#dfe5f4", "#eef1f9", "#ffffff"] },
+      "plaque-text-muted": { "role": "neutral", "displayName": "Plaque Mist", "canonical": "#c9d2ea", "tonalRamp": ["#13234b", "#3d5592", "#6077b0", "#93a3cc", "#c9d2ea", "#dfe5f4", "#eef1f9", "#ffffff"] },
+      "line-data": { "role": "tertiary", "displayName": "Ligne Data Yellow", "canonical": "#ffcd00", "tonalRamp": ["#3d3000", "#665100", "#947500", "#c29a00", "#ffcd00", "#ffdc4d", "#ffeb99", "#fff8db"] },
+      "line-cloud": { "role": "tertiary", "displayName": "Ligne Cloud Blue", "canonical": "#003ca6", "tonalRamp": ["#001640", "#00256b", "#003ca6", "#2a5fc4", "#5b85d6", "#8fabe4", "#c4d4f1", "#ebf0fb"] },
+      "line-ia": { "role": "tertiary", "displayName": "Ligne IA Green", "canonical": "#00814f", "tonalRamp": ["#00301d", "#00573a", "#00814f", "#2b9e6f", "#5fbb93", "#95d4b8", "#c9eadb", "#ecf8f2"] },
+      "line-teach": { "role": "tertiary", "displayName": "Ligne Enseignement Violet", "canonical": "#8d5ba6", "tonalRamp": ["#2e1b38", "#4e3060", "#6e4585", "#8d5ba6", "#a882bd", "#c4a9d3", "#e0d2e8", "#f5eff8"] },
+      "action": { "role": "secondary", "displayName": "Terminus Red", "canonical": "#d7141a", "tonalRamp": ["#420406", "#6e080b", "#a50f14", "#d7141a", "#e5505a", "#f08b90", "#f8c5c7", "#fdecec"] },
+      "action-dark": { "role": "secondary", "displayName": "Deep Terminus", "canonical": "#a50f14", "tonalRamp": ["#420406", "#6e080b", "#a50f14", "#d7141a", "#e5505a", "#f08b90", "#f8c5c7", "#fdecec"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name in the hero plaque; the closing question uses a 700-weight sibling (clamp 2-3.2rem, -0.02em)." },
+      "headline": { "displayName": "Plaque headline", "purpose": "Section titles, always on a navy enamel plaque." },
+      "title": { "displayName": "Station title", "purpose": "Station, expertise and board-row names (1.2-1.5rem); terminus button label at 1.1rem." },
+      "body": { "displayName": "Body", "purpose": "Running copy at 34-70ch measures." },
+      "label": { "displayName": "Line label", "purpose": "Line chips; meta and dates use 0.9rem in Secondary Ink." }
+    },
+    "shadows": [
+      { "name": "enamel-ring", "value": "inset 0 0 0 3px #13234b, inset 0 0 0 5px rgba(255,255,255,.85)", "purpose": "Printed inner border of section plaques." },
+      { "name": "enamel-ring-lg", "value": "inset 0 0 0 4px #13234b, inset 0 0 0 7px rgba(255,255,255,.9)", "purpose": "Hero plaque border." },
+      { "name": "terminus-lift", "value": "0 4px 10px -4px rgba(0,0,0,.35)", "purpose": "Booking button on light grounds only; replaced by a 2px white border on navy." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "Track drawing, button lift, board-row arrow nudge." },
+      { "name": "trace", "value": "1.1s ease-out-expo, staggered 0.1s per line", "purpose": "Map tracks draw once on load; disabled under prefers-reduced-motion." },
+      { "name": "state", "value": "0.2s", "purpose": "Button background and lift, arrow nudge." },
+      { "name": "line-focus", "value": "opacity 0.3s, dimmed lines at 0.12", "purpose": "Legend isolates one line on the map." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "680px" },
+      { "name": "tablet", "value": "960px" },
+      { "name": "container", "value": "1200px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Terminus Button",
+      "kind": "button",
+      "refersTo": "button-terminus",
+      "description": "The only red element: the booking call, led by a station glyph.",
+      "html": "<a class=\"ds-terminus\" href=\"#\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" aria-hidden=\"true\"><circle cx=\"13\" cy=\"13\" r=\"11\" fill=\"#fff\"/><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#d7141a\"/></svg>Prendre rendez-vous</a>",
+      "css": ".ds-terminus { display: inline-flex; align-items: center; gap: 12px; background: #d7141a; color: #fff; text-decoration: none; font-family: \"Atkinson Hyperlegible Next\", \"Segoe UI\", sans-serif; font-weight: 700; font-size: 1.1rem; padding: 14px 22px 14px 16px; border-radius: 999px; box-shadow: 0 4px 10px -4px rgba(0,0,0,.35); transition: background .2s, transform .2s cubic-bezier(.16,1,.3,1); } .ds-terminus:hover { background: #a50f14; transform: translateY(-2px); } .ds-terminus:focus-visible { outline: 3px solid #003ca6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Plaque Title",
+      "kind": "custom",
+      "refersTo": "plaque-title",
+      "description": "Navy enamel station plaque carrying a section title.",
+      "html": "<h2 class=\"ds-plaque\">Les stations du parcours</h2>",
+      "css": ".ds-plaque { display: inline-block; margin: 0; background: #13234b; color: #fff; border-radius: 10px; padding: 10px 22px 12px; box-shadow: inset 0 0 0 3px #13234b, inset 0 0 0 5px rgba(255,255,255,.85); font-family: \"Atkinson Hyperlegible Next\", \"Segoe UI\", sans-serif; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.15; letter-spacing: -0.01em; }"
+    },
+    {
+      "name": "Line Chip",
+      "kind": "chip",
+      "refersTo": "line-chip",
+      "description": "Coded domain chip; doubles as the map legend toggle.",
+      "html": "<button class=\"ds-ligne\" style=\"--c:#ffcd00\" aria-pressed=\"false\">Data</button> <button class=\"ds-ligne\" style=\"--c:#003ca6\" aria-pressed=\"true\">Cloud</button> <span class=\"ds-ligne\" style=\"--c:#00814f\">IA</span> <span class=\"ds-ligne\" style=\"--c:#8d5ba6\">Enseignement</span>",
+      "css": ".ds-ligne { display: inline-flex; align-items: center; gap: 6px; font-family: \"Atkinson Hyperlegible Next\", \"Segoe UI\", sans-serif; font-size: .8rem; font-weight: 700; line-height: 1; padding: 5px 10px 5px 6px; border-radius: 999px; background: #f3f3f1; color: #1d1d1b; border: 1px solid transparent; } .ds-ligne::before { content: \"\"; width: 12px; height: 12px; border-radius: 50%; background: var(--c); } button.ds-ligne { border-color: #d9d9d4; cursor: pointer; padding: 7px 14px 7px 8px; font-size: .9rem; } button.ds-ligne:hover, button.ds-ligne[aria-pressed=\"true\"] { border-color: #1d1d1b; background: #fff; } button.ds-ligne:focus-visible { outline: 3px solid #003ca6; outline-offset: 3px; }"
+    },
+    {
+      "name": "Tool Tag",
+      "kind": "chip",
+      "refersTo": "tool-tag",
+      "description": "Uncoded outline pill for technology names.",
+      "html": "<span class=\"ds-tag\">Snowflake</span> <span class=\"ds-tag\">dbt</span>",
+      "css": ".ds-tag { display: inline-block; border: 1px solid #d9d9d4; border-radius: 999px; padding: 5px 14px; font-family: \"Atkinson Hyperlegible Next\", \"Segoe UI\", sans-serif; font-size: .92rem; background: #fff; color: #1d1d1b; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "description": "Sticky white header: interchange mark, quiet links, header terminus.",
+      "html": "<header class=\"ds-top\"><a class=\"ds-brand\" href=\"#\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 28 28\" aria-hidden=\"true\"><rect x=\"2\" y=\"9\" width=\"24\" height=\"10\" rx=\"5\" fill=\"#fff\" stroke=\"#1d1d1b\" stroke-width=\"3\"/><circle cx=\"9\" cy=\"14\" r=\"2\" fill=\"#1d1d1b\"/><circle cx=\"19\" cy=\"14\" r=\"2\" fill=\"#1d1d1b\"/></svg>Axel Tifrani</a><nav><a href=\"#\">Méthode</a><a href=\"#\">Parcours</a><a href=\"#\">Expertises</a></nav><a class=\"ds-rdv\" href=\"#\">Rendez-vous</a></header>",
+      "css": ".ds-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; padding: 0 24px; background: #fff; border-bottom: 1px solid #d9d9d4; font-family: \"Atkinson Hyperlegible Next\", \"Segoe UI\", sans-serif; color: #1d1d1b; } .ds-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; color: inherit; } .ds-top nav { display: flex; gap: 22px; } .ds-top nav a { color: #4a4a46; text-decoration: none; font-size: .95rem; } .ds-top nav a:hover { color: #1d1d1b; text-decoration: underline; text-underline-offset: .2em; } .ds-rdv { background: #d7141a; color: #fff; text-decoration: none; font-weight: 700; font-size: .95rem; padding: 9px 16px 9px 12px; border-radius: 999px; transition: background .2s; } .ds-rdv:hover { background: #a50f14; } .ds-top a:focus-visible { outline: 3px solid #003ca6; outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Route Stations",
+      "kind": "custom",
+      "description": "Stations on a 10px ink bar; the last stop is the red terminus.",
+      "html": "<div class=\"ds-trajet\"><div class=\"ds-etape\"><h3>Comprendre</h3></div><div class=\"ds-etape\"><h3>Construire</h3></div><div class=\"ds-etape\"><h3>Transmettre</h3></div><div class=\"ds-etape ds-fin\"><h3>Votre équipe, autonome</h3></div></div>",
+      "css": ".ds-trajet { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; font-family: \"Atkinson Hyperlegible Next\", \"Segoe UI\", sans-serif; color: #1d1d1b; } .ds-trajet::before { content: \"\"; position: absolute; left: 14px; right: 14px; top: 13px; height: 10px; background: #1d1d1b; border-radius: 5px; } .ds-etape { position: relative; padding-top: 52px; } .ds-etape::before { content: \"\"; position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 4px solid #1d1d1b; box-sizing: border-box; } .ds-etape h3 { margin: 0; font-size: 1.5rem; line-height: 1.15; } .ds-fin::before { background: #d7141a; border-color: #d7141a; } .ds-fin h3 { color: #d7141a; }"
+    },
+    {
+      "name": "Departure Board",
+      "kind": "card",
+      "description": "Ruled list for articles and repos: meta column, title, arrow.",
+      "html": "<ul class=\"ds-depart\"><li><a href=\"#\"><span class=\"ds-meta\">IA · 16 min</span><span><h3>LLM en entreprise</h3><p>Choisir la bonne approche selon vos données.</p></span><span class=\"ds-go\" aria-hidden=\"true\">→</span></a></li></ul>",
+      "css": ".ds-depart { list-style: none; margin: 0; padding: 0; border-top: 2px solid #1d1d1b; font-family: \"Atkinson Hyperlegible Next\", \"Segoe UI\", sans-serif; color: #1d1d1b; } .ds-depart li { border-bottom: 1px solid #d9d9d4; } .ds-depart a { display: grid; grid-template-columns: 9.5rem 1fr auto; gap: 20px; align-items: baseline; padding: 18px 4px; text-decoration: none; color: inherit; } .ds-depart a:hover { background: #f3f3f1; } .ds-depart a:focus-visible { outline: 3px solid #003ca6; outline-offset: 3px; } .ds-depart h3 { margin: 0; font-size: 1.2rem; line-height: 1.15; } .ds-depart p { margin: 2px 0 0; color: #4a4a46; font-size: .98rem; } .ds-meta { font-size: .9rem; color: #4a4a46; } .ds-go { align-self: center; transition: transform .2s cubic-bezier(.16,1,.3,1); } .ds-depart a:hover .ds-go { transform: translateX(4px); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le Plan de métro",
+    "overview": "The page is transit signage. A career is a network: four saturated lines (Data, Cloud, IA, Enseignement) run through real, dated stations and meet at the Logbrain interchange. Everything borrows from the way a metro system explains itself to a hurried traveller: white signage ground, near-black ink, one hyperlegible grotesque, thick round-capped strokes, white stations ringed in ink, and section names on navy enamel plaques. The reader should be able to find their way without reading prose.\n\nDensity is calm and wayfinding-led: generous section padding, one idea per section, lists laid out like departure boards. Colour is coded, never decorative. Each line colour means a domain wherever it appears, and red means only one thing: the terminus, where you book a call.",
+    "keyCharacteristics": [
+      "White signage ground with near-black ink; colour arrives only as line codes.",
+      "One typeface, Atkinson Hyperlegible Next, from 400 to 800.",
+      "Navy enamel plaques for section titles and the hero panel.",
+      "Thick rounded tracks (10–11px) with white stations ringed in ink.",
+      "Red reserved for the terminus action.",
+      "Departure-board lists with ruled rows and tabular numerals."
+    ],
+    "rules": [
+      { "name": "The Terminus Rule", "body": "Red marks the destination and nothing else: the booking action and the end of a route. It never decorates, never signals error, never colours a heading that is not an arrival.", "section": "colors" },
+      { "name": "The Line Code Rule", "body": "A line colour always means its domain. Data is yellow everywhere, Cloud blue everywhere; a colour is never borrowed for emphasis. New content picks the line it belongs to.", "section": "colors" },
+      { "name": "The One Sign Face Rule", "body": "One family across the whole page, including the SVG map labels. Weight carries hierarchy.", "section": "typography" },
+      { "name": "The Timetable Rule", "body": "Years, dates, counts and durations use tabular numerals.", "section": "typography" },
+      { "name": "The Enamel Rule", "body": "Surfaces do not float. A sign gets a printed inner border, never an ambient card shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do assign every new item to a line and use that line's colour for its chip or bar (The Line Code Rule).",
+      "Do set every section title on a navy plaque with the enamel ring.",
+      "Do keep red to the booking action and route endings (The Terminus Rule).",
+      "Do draw routes with 10px round-capped ink or line-colour bars and 36px ringed stations.",
+      "Do use tabular numerals for years, counts and durations.",
+      "Do honour prefers-reduced-motion: the track drawing is the only load animation and it switches off.",
+      "Do use non-breaking spaces before French high punctuation (: ; ? !)."
+    ],
+    "donts": [
+      "Don't introduce a second typeface; weight carries hierarchy.",
+      "Don't use red for errors, emphasis or decoration.",
+      "Don't give surfaces ambient card shadows; depth is the enamel ring.",
+      "Don't use a line colour outside its domain meaning.",
+      "Don't angle tracks at anything other than 45° or 90°."
+    ]
+  }
+}
